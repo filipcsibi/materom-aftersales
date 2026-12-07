@@ -28,7 +28,7 @@ export function LoginForm() {
         />
       </div>
       {error && <p className="text-sm text-danger">{error}</p>}
-      <button type="submit" disabled={pending} className="btn btn-primary w-full">
+      <button type="submit" disabled={pending} className="btn btn-primary w-full py-2.5">
         {pending ? "Se autentifică…" : "Autentificare"}
       </button>
     </form>

@@ -23,7 +23,7 @@ export default async function AdminPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Dealeri și conturi</h1>
+      <h1 className="text-2xl font-bold tracking-tight">Dealeri și conturi</h1>
 
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <section className="card">

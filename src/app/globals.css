@@ -1,42 +1,67 @@
 @import "tailwindcss";
 
+/*
+ * LEPAS identity (lepas-agents/.claude/skills/lepas-brand/vizual.md):
+ * neutrals dominate, Panther Orange is an accent only (never on large surfaces),
+ * Navy Gray carries the dark surfaces and primary actions.
+ */
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-primary: #1677ff;
-  --color-primary-hover: #4096ff;
-  --color-line: #e5e7eb;
-  --color-danger: #e5484d;
+  --font-sans: var(--font-lepas), "Noto Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-navy: #04182f;
+  --color-navy-soft: #13294a;
+  --color-orange: #eb9201;
+  --color-orange-deep: #c97b00;
+  --color-red: #dd3125;
+  --color-blue: #3c7dd2;
+  --color-green: #00a985;
+  --color-mist: #dedede;
+
+  --color-primary: #04182f;
+  --color-primary-hover: #13294a;
+  --color-line: #e4e4e2;
+  --color-danger: #dd3125;
 }
 
 body {
-  background: #f3f4f6;
-  color: #1f2328;
+  background: #f5f5f3;
+  color: #04182f;
+}
+
+::selection {
+  background: rgb(235 146 1 / 0.25);
 }
 
 @layer components {
   .card {
-    @apply rounded-md border border-line bg-white;
+    @apply rounded-lg border border-line bg-white;
   }
   .card-title {
-    @apply border-b border-line px-6 py-4 text-base font-semibold;
+    @apply border-b border-line px-6 py-4 text-base font-bold tracking-tight;
   }
   .input {
-    @apply block w-full rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm outline-none transition placeholder:text-gray-400 hover:border-primary-hover focus:border-primary focus:ring-2 focus:ring-primary/15 disabled:bg-gray-100 disabled:text-gray-500;
+    @apply block w-full rounded-md border border-mist bg-white px-3 py-1.5 text-sm outline-none transition placeholder:text-gray-400 hover:border-navy/40 focus:border-orange focus:ring-2 focus:ring-orange/20 disabled:bg-gray-100 disabled:text-gray-500;
   }
   .input-error {
     @apply border-danger hover:border-danger focus:border-danger focus:ring-danger/15;
   }
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-1.5 text-sm font-medium transition hover:border-primary-hover hover:text-primary disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-mist bg-white px-4 py-1.5 text-sm font-medium transition hover:border-navy hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
-    @apply border-primary bg-primary text-white hover:border-primary-hover hover:bg-primary-hover hover:text-white;
+    @apply border-navy bg-navy text-white hover:border-navy-soft hover:bg-navy-soft hover:text-white;
   }
   .btn-danger {
     @apply border-transparent bg-transparent text-danger hover:border-danger hover:text-danger;
   }
   .badge {
     @apply inline-flex items-center rounded px-2 py-0.5 text-xs font-medium;
+  }
+}
+
+@layer components {
+  .link {
+    @apply font-medium text-navy underline decoration-orange/0 decoration-2 underline-offset-4 transition hover:decoration-orange;
   }
 }

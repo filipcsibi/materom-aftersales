@@ -2,16 +2,16 @@ import { CLAIM_STATUS_LABEL, type ClaimStatus } from "@/lib/claim-fields";
 
 const styles: Record<ClaimStatus, string> = {
   draft: "bg-gray-100 text-gray-700",
-  pending: "bg-amber-50 text-amber-800",
+  pending: "bg-orange/15 text-[#8a5300]",
   rejected: "bg-red-50 text-red-700",
-  approved: "bg-green-50 text-green-700",
+  approved: "bg-green/10 text-[#00684f]",
 };
 
 const dots: Record<ClaimStatus, string> = {
   draft: "bg-gray-400",
-  pending: "bg-amber-500",
-  rejected: "bg-red-500",
-  approved: "bg-green-500",
+  pending: "bg-orange",
+  rejected: "bg-red",
+  approved: "bg-green",
 };
 
 export function ClaimStatusBadge({ status }: { status: ClaimStatus }) {
@@ -26,14 +26,14 @@ export function ClaimStatusBadge({ status }: { status: ClaimStatus }) {
 const banner: Record<ClaimStatus, { box: string; text: string }> = {
   draft: { box: "border-line bg-white", text: "Ciornă — cererea nu a fost trimisă încă importatorului." },
   pending: {
-    box: "border-amber-200 bg-amber-50",
+    box: "border-orange/40 bg-orange/10",
     text: "În așteptare — importatorul nu a decis încă. Poți modifica cererea în continuare.",
   },
   rejected: {
     box: "border-red-200 bg-red-50",
     text: "Respins — corectează cererea și retrimite-o.",
   },
-  approved: { box: "border-green-200 bg-green-50", text: "Aprobat — cererea nu mai poate fi modificată." },
+  approved: { box: "border-green/30 bg-green/10", text: "Aprobat — cererea nu mai poate fi modificată." },
 };
 
 /** What the dealer sees at the top of a claim: the status and the importer's note. */

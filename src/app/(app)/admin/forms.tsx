@@ -116,7 +116,7 @@ export function ResetPasswordForm({ userId }: { userId: string }) {
   const [open, setOpen] = useState(false);
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className="text-xs text-primary hover:underline">
+      <button type="button" onClick={() => setOpen(true)} className="link text-xs">
         Resetează parola
       </button>
     );

@@ -161,7 +161,7 @@ export function AttachedList({
                         href={urls[f.storage_path] ?? "#"}
                         target="_blank"
                         rel="noreferrer"
-                        className="truncate text-primary hover:underline"
+                        className="link truncate font-normal"
                       >
                         {f.file_name}
                       </a>

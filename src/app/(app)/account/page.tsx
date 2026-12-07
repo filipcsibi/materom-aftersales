@@ -5,7 +5,7 @@ export default async function AccountPage() {
   const profile = await requireProfile();
   return (
     <div className="mx-auto max-w-md space-y-4">
-      <h1 className="text-xl font-semibold">Contul meu</h1>
+      <h1 className="text-2xl font-bold tracking-tight">Contul meu</h1>
       <section className="card p-6 text-sm">
         <p className="font-medium">{profile.full_name}</p>
         <p className="text-gray-600">{profile.email}</p>

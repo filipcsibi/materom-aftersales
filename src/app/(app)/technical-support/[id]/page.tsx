@@ -67,7 +67,7 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
     <div className="space-y-4">
       {back}
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-semibold">{ticket.ticket_no}</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{ticket.ticket_no}</h1>
         <StatusBadge status={ticket.status} />
         <span className="text-sm text-gray-500">
           {ticket.dealer?.name} · trimis {formatDateTime(ticket.submitted_at)}

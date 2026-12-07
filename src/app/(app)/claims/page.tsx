@@ -63,7 +63,7 @@ export default async function ClaimsPage({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-semibold">Claim Management</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Claim Management</h1>
         {isDealer && (
           <form action={createClaimDraft} className="ml-auto">
             <button className="btn btn-primary">+ Cerere nouă</button>
@@ -79,7 +79,7 @@ export default async function ClaimsPage({
                 key={t.key}
                 href={href(t.key)}
                 className={`rounded-md px-3 py-1.5 ${
-                  status === t.key ? "bg-primary/10 font-medium text-primary" : "text-gray-600 hover:bg-gray-100"
+                  status === t.key ? "bg-navy font-medium text-white" : "text-gray-600 hover:bg-gray-100"
                 }`}
               >
                 {t.label}
@@ -116,7 +116,7 @@ export default async function ClaimsPage({
                   return (
                     <tr key={t.id} className="hover:bg-gray-50">
                       <td className="px-4 py-2.5">
-                        <Link href={`/claims/${t.id}`} className="font-medium text-primary hover:underline">
+                        <Link href={`/claims/${t.id}`} className="link">
                           {t.claim_no ?? "Ciornă"}
                         </Link>
                       </td>

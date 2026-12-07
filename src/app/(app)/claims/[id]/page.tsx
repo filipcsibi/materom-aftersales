@@ -92,7 +92,7 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
         {back}
         {claim.status !== "draft" && (
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-xl font-semibold">{claim.claim_no}</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{claim.claim_no}</h1>
             <ClaimStatusBadge status={claim.status} />
           </div>
         )}
@@ -139,7 +139,7 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
     <div className="space-y-4">
       {back}
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-semibold">{claim.claim_no}</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{claim.claim_no}</h1>
         <ClaimStatusBadge status={claim.status} />
         <span className="text-sm text-gray-500">
           {claim.dealer?.name} · trimis {formatDateTime(claim.submitted_at)}

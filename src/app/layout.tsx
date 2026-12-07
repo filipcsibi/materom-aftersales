@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "latin-ext"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// LEPAS Sans RO: the brand font (Source Han Sans CN) with ș, ț, Ș, Ț added. From lepas-agents/creative/brand/fonturi.
+const lepasSans = localFont({
+  variable: "--font-lepas",
+  display: "swap",
+  src: [
+    { path: "./fonts/LEPASSansRO-Light.ttf", weight: "300", style: "normal" },
+    { path: "./fonts/LEPASSansRO-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/LEPASSansRO-Medium.ttf", weight: "500", style: "normal" },
+    { path: "./fonts/LEPASSansRO-Bold.ttf", weight: "700", style: "normal" },
+  ],
+});
 
 export const metadata: Metadata = {
-  title: "Lepas Aftersales",
-  description: "Portal aftersales pentru dealeri",
+  title: "LEPAS Aftersales",
+  description: "Portal aftersales pentru dealerii LEPAS",
   robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ro" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="ro" className={`${lepasSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>
   );
