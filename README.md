@@ -9,6 +9,9 @@ Modules:
 - **Claim Management (warranty)** — done (form, material / labor / sub-material lists, photos).
   No chat: the importer sets a status (pending / rejected / approved) with an optional note, and
   the dealer can edit the claim until it is approved.
+- **Manuale de reparație** and **Update software** — a file library split into subcategories.
+  Only the importer creates subcategories and uploads, renames or deletes files; dealers read
+  and download.
 
 Stack: Next.js 16 (App Router) + Supabase (Auth, Postgres with RLS, Storage, Realtime).
 
@@ -56,4 +59,7 @@ Access rules (enforced in the database, not only in the UI):
 - `src/app/(app)/technical-support/` — list, ticket page, server actions.
 - `src/lib/claim-fields.ts`, `src/components/claim-form.tsx`, `src/app/(app)/claims/` — the
   warranty claim form, its line items and pages.
+- `src/lib/library.ts`, `src/components/library/`, `src/app/(app)/manuals/`,
+  `src/app/(app)/software-updates/`, `src/app/(app)/library/` — the file library (both sections
+  share the code), its server actions and the `/library/file/<id>` download link.
 - `src/app/(app)/admin/` — dealers and accounts (importer only).

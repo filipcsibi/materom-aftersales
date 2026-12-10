@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { href: "/technical-support", label: "Technical After Services" },
   { href: "/claims", label: "Claim Management" },
+  { href: "/manuals", label: "Manuale de reparație" },
+  { href: "/software-updates", label: "Update software" },
 ];
 
 export function MainNav({ isImporter }: { isImporter: boolean }) {
@@ -13,7 +15,7 @@ export function MainNav({ isImporter }: { isImporter: boolean }) {
   const links = isImporter ? [...LINKS, { href: "/admin", label: "Dealeri și conturi" }] : LINKS;
 
   return (
-    <nav className="flex gap-6 text-sm">
+    <nav className="flex flex-wrap gap-x-6 text-sm">
       {links.map((l) => {
         const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
         return (

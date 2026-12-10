@@ -113,7 +113,7 @@ export function Chat({
       setText("");
       setFiles([]);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Mesajul nu a putut fi trimis.");
+      setError(e instanceof Error ? e.message : "Răspunsul nu a putut fi trimis.");
     } finally {
       setSending(false);
     }
@@ -121,32 +121,36 @@ export function Chat({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
+      <div ref={listRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-5">
         {messages.length === 0 && (
-          <p className="py-8 text-center text-sm text-gray-400">Niciun mesaj încă.</p>
+          <p className="py-8 text-center text-sm text-gray-400">
+            {myRole === "importer" ? "Niciun răspuns încă. Dealerul așteaptă răspunsul tău." : "Niciun răspuns încă."}
+          </p>
         )}
         {messages.map((m) => {
-          const mine = m.sender_id === myId;
+          const fromImporter = m.sender_role === "importer";
           return (
-            <div key={m.id} className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
-              <span className="mb-0.5 text-xs text-gray-500">
-                {m.sender_name} · {roleLabel(m.sender_role)} · {formatDateTime(m.created_at)}
-              </span>
-              <div
-                className={`max-w-[85%] rounded-lg px-3 py-2 text-sm ${
-                  mine ? "bg-primary text-white" : "bg-gray-100 text-gray-900"
-                }`}
-              >
-                {m.body && <p className="whitespace-pre-wrap break-words">{m.body}</p>}
-                {m.attachments.length > 0 && (
-                  <div className={`flex flex-wrap gap-2 ${m.body ? "mt-2" : ""}`}>
-                    {m.attachments.map((f) => (
-                      <ChatFile key={f.path} file={f} mine={mine} bucket={bucket} />
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
+            <article
+              key={m.id}
+              className={`border-l-2 pl-4 ${fromImporter ? "border-orange" : "border-navy/25"}`}
+            >
+              <header className="mb-1.5 flex flex-wrap items-baseline gap-x-2 text-xs">
+                <span className="font-bold uppercase tracking-wider">
+                  {fromImporter ? "Răspuns importator" : "Răspuns dealer"}
+                </span>
+                <span className="text-gray-500">
+                  {m.sender_name} · {formatDateTime(m.created_at)}
+                </span>
+              </header>
+              {m.body && <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{m.body}</p>}
+              {m.attachments.length > 0 && (
+                <div className={`flex flex-wrap gap-2 ${m.body ? "mt-2" : ""}`}>
+                  {m.attachments.map((f) => (
+                    <ChatFile key={f.path} file={f} bucket={bucket} />
+                  ))}
+                </div>
+              )}
+            </article>
           );
         })}
       </div>
@@ -154,11 +158,14 @@ export function Chat({
       {canPost && !myTurn ? (
         <p className="border-t border-line p-4 text-center text-sm text-gray-500">
           {last
-            ? "Mesajul a fost trimis. Poți scrie din nou după ce răspunde importatorul."
-            : "Solicitarea a fost trimisă. Vei putea scrie un mesaj după ce răspunde importatorul."}
+            ? "Răspunsul a fost trimis. Poți răspunde din nou după ce scrie importatorul."
+            : "Solicitarea a fost trimisă. Vei putea răspunde după ce scrie importatorul."}
         </p>
       ) : canPost ? (
-        <div className="border-t border-line p-3">
+        <div className="border-t border-line p-4">
+          <label className="mb-2 block text-xs font-bold uppercase tracking-wider">
+            {myRole === "importer" ? "Răspunsul importatorului" : "Răspunsul tău"}
+          </label>
           {error && <p className="mb-2 text-xs text-danger">{error}</p>}
           {files.length > 0 && (
             <ul className="mb-2 flex flex-wrap gap-2 text-xs">
@@ -180,15 +187,9 @@ export function Chat({
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-                e.preventDefault();
-                send();
-              }
-            }}
-            rows={2}
-            placeholder="Scrie un mesaj… (Enter trimite, Shift+Enter rând nou)"
-            className="input resize-none"
+            rows={4}
+            placeholder={myRole === "importer" ? "Scrie răspunsul pentru dealer…" : "Scrie răspunsul pentru importator…"}
+            className="input resize-y"
           />
           <div className="mt-2 flex items-center gap-2">
             <button type="button" onClick={() => fileRef.current?.click()} className="btn" disabled={sending}>
@@ -210,24 +211,20 @@ export function Chat({
               disabled={sending || (!text.trim() && files.length === 0)}
               className="btn btn-primary ml-auto"
             >
-              {sending ? "Se trimite…" : "Trimite"}
+              {sending ? "Se trimite…" : "Trimite răspunsul"}
             </button>
           </div>
         </div>
       ) : (
         <p className="border-t border-line p-4 text-center text-sm text-gray-500">
-          Tichetul este închis. Nu se mai pot trimite mesaje.
+          Tichetul este închis. Nu se mai pot trimite răspunsuri.
         </p>
       )}
     </div>
   );
 }
 
-function roleLabel(role: Role) {
-  return role === "importer" ? "Importator" : "Dealer";
-}
-
-function ChatFile({ file, mine, bucket }: { file: MessageFile; mine: boolean; bucket: string }) {
+function ChatFile({ file, bucket }: { file: MessageFile; bucket: string }) {
   const supabase = useMemo(() => createClient(), []);
   const [url, setUrl] = useState<string | null>(null);
   const isImage = file.mime?.startsWith("image/") ?? false;
@@ -262,9 +259,7 @@ function ChatFile({ file, mine, bucket }: { file: MessageFile; mine: boolean; bu
       href={url ?? "#"}
       target="_blank"
       rel="noreferrer"
-      className={`rounded border px-2 py-1 text-xs underline-offset-2 hover:underline ${
-        mine ? "border-white/40" : "border-gray-300 bg-white"
-      }`}
+      className="rounded border border-gray-300 bg-white px-2 py-1 text-xs underline-offset-2 hover:underline"
     >
       {file.name} <span className="opacity-70">{formatBytes(file.size)}</span>
     </a>

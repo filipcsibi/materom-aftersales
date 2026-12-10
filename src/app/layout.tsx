@@ -15,8 +15,8 @@ const lepasSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "LEPAS Aftersales",
-  description: "Portal aftersales pentru dealerii LEPAS",
+  title: "LEPAS",
+  description: "Portal pentru dealerii LEPAS",
   robots: { index: false, follow: false },
 };
 
