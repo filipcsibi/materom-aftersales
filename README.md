@@ -12,6 +12,9 @@ Modules:
 - **Manuale de reparație**, **Update software** and **Technical Upgrades** — a file library split into subcategories.
   Only the importer creates subcategories and uploads, renames or deletes files; dealers read
   and download.
+- **PDI** — the pre-delivery inspection sheet, one per vehicle (VIN). The dealer fills it in on
+  the site and finalizes it; then the importer sees it. Both download it as the manufacturer's
+  PDF with the values filled in. The importer can send a finalized sheet back for changes.
 - **Feedback** — dealers send anonymous messages to the importer. The row stores the text and
   the day only (no account, no dealer); dealers cannot read messages back.
 
@@ -64,4 +67,8 @@ Access rules (enforced in the database, not only in the UI):
 - `src/lib/library.ts`, `src/components/library/`, `src/app/(app)/manuals/`,
   `src/app/(app)/software-updates/`, `src/app/(app)/technical-upgrades/`, `src/app/(app)/library/` —
   the file library (the sections share the code), its server actions and the `/library/file/<id>` download link.
+- `src/lib/pdi.ts`, `src/components/pdi-form.tsx`, `src/app/(app)/pdi/` — the PDI sheet: its
+  items (copied from the manufacturer's sheet), form, pages and actions.
+- `src/lib/pdi-pdf.ts`, `assets/pdi/PDI_Checklist_RO.pdf` — the download: the values are drawn on
+  top of the original PDF at coordinates measured on it. A new template needs new coordinates.
 - `src/app/(app)/admin/` — dealers and accounts (importer only).
