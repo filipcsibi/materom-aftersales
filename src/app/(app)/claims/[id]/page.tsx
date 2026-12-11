@@ -18,8 +18,6 @@ import {
   VIN_FIELD,
   claimAmounts,
   emptyClaimFields,
-  CLAIM_STATUS_LABEL,
-  IMPORTER_STATUSES,
   type ClaimFieldDef,
   type ClaimFieldName,
   type ClaimStatus,
@@ -33,7 +31,7 @@ import { LineItemsView } from "@/components/line-items";
 import { AttachedList } from "@/components/attached-list";
 import { CopyButton } from "@/components/copy-button";
 import { ClaimStatusBadge, ClaimStatusBanner } from "@/components/claim-status";
-import { setClaimStatus } from "../actions";
+import { ClaimStatusForm } from "@/components/claim-status-form";
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -43,6 +41,7 @@ type Claim = {
   status: ClaimStatus;
   status_note: string | null;
   status_changed_at: string | null;
+  approved_time_units: number | null;
   submitted_at: string | null;
   no_part: boolean;
   materials: LineRow[];
@@ -96,7 +95,7 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
             <ClaimStatusBadge status={claim.status} />
           </div>
         )}
-        <ClaimStatusBanner status={claim.status} note={claim.status_note} />
+        <ClaimStatusBanner status={claim.status} note={claim.status_note} timeUnits={claim.approved_time_units} />
         <ClaimForm
           key={claim.status}
           claimId={claim.id}
@@ -147,46 +146,15 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
       </div>
 
       {isImporter ? (
-        <form action={setClaimStatus.bind(null, claim.id)} className="card space-y-3 px-6 py-5">
-          <h2 className="text-base font-semibold">Status cerere</h2>
-          <div className="grid gap-3 sm:grid-cols-[14rem_minmax(0,1fr)]">
-            <div>
-              <label htmlFor="claim-status" className="mb-1 block text-sm font-medium">
-                Status
-              </label>
-              <select id="claim-status" name="status" defaultValue={claim.status} className="input">
-                {IMPORTER_STATUSES.map((st) => (
-                  <option key={st} value={st}>
-                    {CLAIM_STATUS_LABEL[st]}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label htmlFor="claim-note" className="mb-1 block text-sm font-medium">
-                Notă pentru dealer <span className="font-normal text-gray-400">(opțional)</span>
-              </label>
-              <textarea
-                id="claim-note"
-                name="status_note"
-                rows={2}
-                maxLength={2000}
-                defaultValue={claim.status_note ?? ""}
-                placeholder="De exemplu: ce trebuie corectat"
-                className="input"
-              />
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <button className="btn btn-primary">Salvează statusul</button>
-            <span className="text-xs text-gray-500">
-              Dealerul poate modifica cererea cât timp nu este „Aprobat”.
-              {claim.status_changed_at && ` Ultima schimbare: ${formatDateTime(claim.status_changed_at)}.`}
-            </span>
-          </div>
-        </form>
+        <ClaimStatusForm
+          claimId={claim.id}
+          status={claim.status}
+          note={claim.status_note}
+          timeUnits={claim.approved_time_units}
+          changedAt={claim.status_changed_at ? formatDateTime(claim.status_changed_at) : null}
+        />
       ) : (
-        <ClaimStatusBanner status={claim.status} note={claim.status_note} />
+        <ClaimStatusBanner status={claim.status} note={claim.status_note} timeUnits={claim.approved_time_units} />
       )}
 
       <div>

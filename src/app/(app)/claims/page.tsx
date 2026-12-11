@@ -15,6 +15,7 @@ type Row = {
   repair_order_no: string | null;
   updated_at: string;
   submitted_at: string | null;
+  approved_time_units: number | null;
   dealer: { name: string } | null;
 };
 
@@ -42,7 +43,7 @@ export default async function ClaimsPage({
   let query = supabase
     .from("claims")
     .select(
-      "id, claim_no, status, vin, claim_type, repair_order_no, updated_at, submitted_at, dealer:dealers(name)",
+      "id, claim_no, status, vin, claim_type, repair_order_no, updated_at, submitted_at, approved_time_units, dealer:dealers(name)",
     )
     .order("updated_at", { ascending: false })
     .limit(200);
@@ -109,6 +110,7 @@ export default async function ClaimsPage({
                   <th className="px-4 py-2 font-medium">Repair Order No.</th>
                   <th className="px-4 py-2 font-medium">Status</th>
                   <th className="px-4 py-2 font-medium">Ultima activitate</th>
+                  <th className="px-4 py-2 text-right font-medium">Unități de timp</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -129,6 +131,9 @@ export default async function ClaimsPage({
                       </td>
                       <td className="whitespace-nowrap px-4 py-2.5 text-gray-600">
                         {formatDateTime(t.updated_at)}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-2.5 text-right font-medium">
+                        {t.approved_time_units != null ? `${String(t.approved_time_units).replace(".", ",")} UT` : "—"}
                       </td>
                     </tr>
                   );

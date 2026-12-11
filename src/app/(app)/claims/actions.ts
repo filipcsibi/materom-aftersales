@@ -110,22 +110,43 @@ export async function deleteClaimDraft(id: string) {
   redirect("/claims?status=draft");
 }
 
-export async function setClaimStatus(id: string, formData: FormData) {
+export type ClaimStatusState = { ok: boolean; message: string } | null;
+
+/** Importer: sets the outcome. Approving needs the total of approved time units (UT). */
+export async function setClaimStatus(
+  id: string,
+  _prev: ClaimStatusState,
+  formData: FormData,
+): Promise<ClaimStatusState> {
   const profile = await requireProfile();
-  if (profile.role !== "importer" || !uuid.test(id)) return;
+  if (profile.role !== "importer" || !uuid.test(id)) {
+    return { ok: false, message: "Doar importatorul poate schimba statusul." };
+  }
 
   const status = String(formData.get("status") ?? "");
-  if (!(IMPORTER_STATUSES as string[]).includes(status)) return;
+  if (!(IMPORTER_STATUSES as string[]).includes(status)) return { ok: false, message: "Status invalid." };
   const note = String(formData.get("status_note") ?? "").trim().slice(0, 2000);
 
+  let timeUnits: number | null = null;
+  if (status === "approved") {
+    const raw = String(formData.get("approved_time_units") ?? "").trim().replace(",", ".");
+    timeUnits = /^\d{1,6}(\.\d{1,2})?$/.test(raw) ? Number(raw) : NaN;
+    if (!(timeUnits > 0)) {
+      return { ok: false, message: "Pentru aprobare, completează unitățile de timp (UT) cu un număr mai mare ca 0." };
+    }
+  }
+
   const supabase = await createClient();
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("claims")
-    .update({ status, status_note: note || null })
+    .update({ status, status_note: note || null, approved_time_units: timeUnits })
     .eq("id", id)
-    .neq("status", "draft");
-  if (error) throw new Error(error.message);
+    .neq("status", "draft")
+    .select("id");
+  if (error) return { ok: false, message: error.message };
+  if (!data || data.length === 0) return { ok: false, message: "Cererea nu mai există." };
 
   revalidatePath("/claims");
   revalidatePath(`/claims/${id}`);
+  return { ok: true, message: "Statusul a fost salvat." };
 }

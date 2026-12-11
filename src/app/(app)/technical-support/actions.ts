@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import {
   ATTACHMENT_CATEGORIES,
   BUCKET,
@@ -124,4 +125,32 @@ export async function setTicketStatus(id: string, status: "open" | "closed") {
 
   revalidatePath("/technical-support");
   revalidatePath(`/technical-support/${id}`);
+}
+
+/**
+ * Importer: removes a submitted ticket for good, with its messages and files.
+ * RLS only lets dealers delete their own drafts, so this runs with the service role
+ * after the role check.
+ */
+export async function deleteTicket(id: string) {
+  const profile = await requireProfile();
+  if (profile.role !== "importer" || !uuid.test(id)) redirect("/technical-support");
+
+  const admin = createAdminClient();
+  const [{ data: atts }, { data: msgs }] = await Promise.all([
+    admin.from("tech_attachments").select("storage_path").eq("ticket_id", id),
+    admin.from("tech_messages").select("attachments").eq("ticket_id", id),
+  ]);
+  const paths = [
+    ...(atts ?? []).map((a) => a.storage_path as string),
+    ...(msgs ?? []).flatMap((m) => ((m.attachments ?? []) as { path?: string }[]).map((f) => f.path)),
+  ].filter((p): p is string => typeof p === "string" && p.startsWith(`${id}/`));
+
+  // Drafts belong to the dealer alone; the importer never sees them.
+  const { error } = await admin.from("tech_tickets").delete().eq("id", id).neq("status", "draft");
+  if (error) throw new Error(error.message);
+  if (paths.length > 0) await admin.storage.from(BUCKET).remove(paths);
+
+  revalidatePath("/technical-support");
+  redirect("/technical-support");
 }

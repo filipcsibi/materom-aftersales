@@ -37,11 +37,25 @@ const banner: Record<ClaimStatus, { box: string; text: string }> = {
 };
 
 /** What the dealer sees at the top of a claim: the status and the importer's note. */
-export function ClaimStatusBanner({ status, note }: { status: ClaimStatus; note: string | null }) {
+export function ClaimStatusBanner({
+  status,
+  note,
+  timeUnits,
+}: {
+  status: ClaimStatus;
+  note: string | null;
+  timeUnits: number | null;
+}) {
   const b = banner[status];
   return (
     <div className={`rounded-md border px-4 py-3 text-sm ${b.box}`}>
       <p className="font-medium">{b.text}</p>
+      {status === "approved" && timeUnits != null && (
+        <p className="mt-1.5">
+          <span className="text-gray-600">Unități de timp aprobate: </span>
+          <b>{String(timeUnits).replace(".", ",")} UT</b>
+        </p>
+      )}
       {note && (
         <p className="mt-1.5 whitespace-pre-wrap break-words">
           <span className="text-gray-600">Notă importator: </span>

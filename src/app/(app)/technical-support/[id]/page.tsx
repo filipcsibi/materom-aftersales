@@ -10,6 +10,7 @@ import { TicketDetails } from "@/components/ticket-details";
 import { AttachedList } from "@/components/attached-list";
 import { Chat } from "@/components/chat";
 import { StatusBadge } from "@/components/status-badge";
+import { DeleteTicketButton } from "@/components/delete-ticket-button";
 import { setTicketStatus } from "../actions";
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -73,9 +74,12 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
           {ticket.dealer?.name} · trimis {formatDateTime(ticket.submitted_at)}
         </span>
         {isImporter && (
-          <form action={setTicketStatus.bind(null, ticket.id, nextStatus)} className="ml-auto">
-            <button className="btn">{nextStatus === "closed" ? "Închide tichetul" : "Redeschide tichetul"}</button>
-          </form>
+          <div className="ml-auto flex flex-wrap gap-2">
+            <DeleteTicketButton id={ticket.id} ticketNo={ticket.ticket_no} />
+            <form action={setTicketStatus.bind(null, ticket.id, nextStatus)}>
+              <button className="btn">{nextStatus === "closed" ? "Închide tichetul" : "Redeschide tichetul"}</button>
+            </form>
+          </div>
         )}
       </div>
 
