@@ -11,20 +11,20 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <>
       <header className="bg-navy text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-10 gap-y-2 px-4">
-          <Link href="/technical-support" className="flex items-center py-4" aria-label="LEPAS">
+        <div className="mx-auto flex max-w-[96rem] flex-wrap items-center gap-x-8 px-4">
+          <Link href="/technical-support" className="flex shrink-0 items-center py-4" aria-label="LEPAS">
             <Image src="/brand/lepas-alb.png" alt="LEPAS" width={720} height={128} priority className="h-5 w-auto" />
           </Link>
           <MainNav isImporter={isImporter} />
           <div className="ml-auto flex items-center gap-4 py-3 text-sm">
             <Link href="/account" className="text-right leading-tight text-white/90 transition hover:text-white">
-              <span className="block font-medium">{profile.full_name}</span>
-              <span className="block text-xs font-light text-white/60">
+              <span className="block max-w-40 truncate font-medium">{profile.full_name}</span>
+              <span className="block max-w-40 truncate text-xs font-light text-white/60">
                 {isImporter ? "Importator" : (profile.dealer?.name ?? "Dealer")}
               </span>
             </Link>
             <form action={signOut}>
-              <button className="btn border-white/25 bg-transparent text-white hover:border-white hover:text-white">
+              <button className="btn whitespace-nowrap border-white/25 bg-transparent text-white hover:border-white hover:text-white">
                 Deconectare
               </button>
             </form>
