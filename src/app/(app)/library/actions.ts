@@ -21,7 +21,7 @@ const name = z.string().trim().min(1, "Numele este obligatoriu.").max(120);
 export async function createCategory(_prev: ActionState, formData: FormData): Promise<ActionState> {
   if (!(await isImporter())) return DENIED;
   const parsed = z
-    .object({ section: z.enum(["manuals", "software"]), name })
+    .object({ section: z.enum(["manuals", "software", "upgrades"]), name })
     .safeParse({ section: formData.get("section"), name: formData.get("name") });
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0].message };
 

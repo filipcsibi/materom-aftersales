@@ -1,5 +1,5 @@
-/** Repair manuals and software updates share one model: section → subcategory → files. */
-export type LibrarySection = "manuals" | "software";
+/** Repair manuals, software updates and technical upgrades share one model: section → subcategory → files. */
+export type LibrarySection = "manuals" | "software" | "upgrades";
 
 export const LIBRARY_BUCKET = "library";
 /** Per-file limit of the storage plan. Larger files are added as links instead. */
@@ -15,6 +15,11 @@ export const SECTIONS: Record<LibrarySection, { path: string; title: string; int
     path: "/software-updates",
     title: "Update software",
     intro: "Fișierele pentru actualizările de software, pe modele.",
+  },
+  upgrades: {
+    path: "/technical-upgrades",
+    title: "Technical Upgrades",
+    intro: "Documentația pentru upgrade-urile tehnice, pe modele.",
   },
 };
 

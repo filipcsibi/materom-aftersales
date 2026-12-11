@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/claims", label: "Claim Management" },
   { href: "/manuals", label: "Manuale de reparație" },
   { href: "/software-updates", label: "Update software" },
+  { href: "/technical-upgrades", label: "Technical Upgrades" },
 ];
 
 export function MainNav({ isImporter }: { isImporter: boolean }) {
