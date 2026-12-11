@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/manuals", label: "Manuale de reparație" },
   { href: "/software-updates", label: "Update software" },
   { href: "/technical-upgrades", label: "Technical Upgrades" },
+  { href: "/feedback", label: "Feedback" },
 ];
 
 /**
@@ -26,7 +27,7 @@ export function MainNav({ isImporter }: { isImporter: boolean }) {
   return (
     <>
       <nav
-        className={`hidden gap-x-5 whitespace-nowrap text-sm ${isImporter ? "min-[1440px]:flex" : "xl:flex"}`}
+        className={`hidden gap-x-5 whitespace-nowrap text-sm ${isImporter ? "2xl:flex" : "min-[1400px]:flex"}`}
       >
         {links.map((l) => {
           const active = isActive(l.href);
@@ -53,7 +54,7 @@ export function MainNav({ isImporter }: { isImporter: boolean }) {
         aria-expanded={open}
         aria-controls="main-menu"
         className={`flex min-w-0 items-center gap-2 py-4 text-sm font-medium text-white ${
-          isImporter ? "min-[1440px]:hidden" : "xl:hidden"
+          isImporter ? "2xl:hidden" : "min-[1400px]:hidden"
         }`}
       >
         <svg aria-hidden viewBox="0 0 20 20" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
@@ -66,7 +67,7 @@ export function MainNav({ isImporter }: { isImporter: boolean }) {
         <nav
           id="main-menu"
           className={`order-last -mx-4 basis-full border-t border-white/15 px-4 py-2 text-sm ${
-            isImporter ? "min-[1440px]:hidden" : "xl:hidden"
+            isImporter ? "2xl:hidden" : "min-[1400px]:hidden"
           }`}
         >
           {links.map((l) => {

@@ -12,6 +12,8 @@ Modules:
 - **Manuale de reparație**, **Update software** and **Technical Upgrades** — a file library split into subcategories.
   Only the importer creates subcategories and uploads, renames or deletes files; dealers read
   and download.
+- **Feedback** — dealers send anonymous messages to the importer. The row stores the text and
+  the day only (no account, no dealer); dealers cannot read messages back.
 
 Stack: Next.js 16 (App Router) + Supabase (Auth, Postgres with RLS, Storage, Realtime).
 
