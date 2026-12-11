@@ -8,7 +8,8 @@ Modules:
 - **Technical After Services** — done (form, attachments, chat)
 - **Claim Management (warranty)** — done (form, material / labor / sub-material lists, photos).
   No chat: the importer sets a status (pending / rejected / approved) with an optional note (approving
-  needs the total of approved time units, UT), and
+  needs the total of approved time units, UT; a rejection starts a 48-hour countdown, shown
+  only, not enforced), and
   the dealer can edit the claim until it is approved.
 - **Manuale de reparație**, **Update software** and **Technical Upgrades** — a file library split into subcategories.
   Only the importer creates subcategories and uploads, renames or deletes files; dealers read

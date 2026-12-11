@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { CLAIM_STATUS_LABEL, IMPORTER_STATUSES, type ClaimStatus } from "@/lib/claim-fields";
+import { RejectedCountdown } from "./claim-deadline";
 import { setClaimStatus } from "@/app/(app)/claims/actions";
 
 /** Importer: status, note for the dealer and, when approving, the approved time units (UT). */
@@ -11,12 +12,15 @@ export function ClaimStatusForm({
   note,
   timeUnits,
   changedAt,
+  rejectedAt,
 }: {
   claimId: string;
   status: ClaimStatus;
   note: string | null;
   timeUnits: number | null;
   changedAt: string | null;
+  /** Set while the claim is rejected: the dealer's 48 hours run from here. */
+  rejectedAt: string | null;
 }) {
   const [state, action, pending] = useActionState(setClaimStatus.bind(null, claimId), null);
   const [status, setStatus] = useState(current);
@@ -25,6 +29,11 @@ export function ClaimStatusForm({
   return (
     <form action={action} className="card space-y-3 px-6 py-5">
       <h2 className="text-base font-semibold">Status cerere</h2>
+      {rejectedAt && (
+        <div className="text-sm">
+          <RejectedCountdown rejectedAt={rejectedAt} />
+        </div>
+      )}
       <div className="grid gap-3 sm:grid-cols-[14rem_minmax(0,1fr)]">
         <div className="space-y-3">
           <div>

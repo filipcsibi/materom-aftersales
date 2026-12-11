@@ -95,7 +95,12 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
             <ClaimStatusBadge status={claim.status} />
           </div>
         )}
-        <ClaimStatusBanner status={claim.status} note={claim.status_note} timeUnits={claim.approved_time_units} />
+        <ClaimStatusBanner
+          status={claim.status}
+          note={claim.status_note}
+          timeUnits={claim.approved_time_units}
+          changedAt={claim.status_changed_at}
+        />
         <ClaimForm
           key={claim.status}
           claimId={claim.id}
@@ -152,9 +157,15 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
           note={claim.status_note}
           timeUnits={claim.approved_time_units}
           changedAt={claim.status_changed_at ? formatDateTime(claim.status_changed_at) : null}
+          rejectedAt={claim.status === "rejected" ? claim.status_changed_at : null}
         />
       ) : (
-        <ClaimStatusBanner status={claim.status} note={claim.status_note} timeUnits={claim.approved_time_units} />
+        <ClaimStatusBanner
+          status={claim.status}
+          note={claim.status_note}
+          timeUnits={claim.approved_time_units}
+          changedAt={claim.status_changed_at}
+        />
       )}
 
       <div>

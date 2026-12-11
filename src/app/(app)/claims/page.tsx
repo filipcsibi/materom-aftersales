@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { formatDateTime } from "@/lib/format";
+import { RejectedCountdown } from "@/components/claim-deadline";
 import { ClaimStatusBadge } from "@/components/claim-status";
 import type { ClaimStatus } from "@/lib/claim-fields";
 import { createClaimDraft } from "./actions";
@@ -15,6 +16,7 @@ type Row = {
   repair_order_no: string | null;
   updated_at: string;
   submitted_at: string | null;
+  status_changed_at: string | null;
   approved_time_units: number | null;
   dealer: { name: string } | null;
 };
@@ -43,7 +45,7 @@ export default async function ClaimsPage({
   let query = supabase
     .from("claims")
     .select(
-      "id, claim_no, status, vin, claim_type, repair_order_no, updated_at, submitted_at, approved_time_units, dealer:dealers(name)",
+      "id, claim_no, status, vin, claim_type, repair_order_no, updated_at, submitted_at, status_changed_at, approved_time_units, dealer:dealers(name)",
     )
     .order("updated_at", { ascending: false })
     .limit(200);
@@ -128,6 +130,7 @@ export default async function ClaimsPage({
                       <td className="px-4 py-2.5">{t.repair_order_no ?? "—"}</td>
                       <td className="px-4 py-2.5">
                         <ClaimStatusBadge status={t.status} />
+                        {t.status === "rejected" && <RejectedCountdown rejectedAt={t.status_changed_at} compact />}
                       </td>
                       <td className="whitespace-nowrap px-4 py-2.5 text-gray-600">
                         {formatDateTime(t.updated_at)}

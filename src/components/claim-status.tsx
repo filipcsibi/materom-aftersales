@@ -1,3 +1,4 @@
+import { RejectedCountdown } from "./claim-deadline";
 import { CLAIM_STATUS_LABEL, type ClaimStatus } from "@/lib/claim-fields";
 
 const styles: Record<ClaimStatus, string> = {
@@ -31,7 +32,7 @@ const banner: Record<ClaimStatus, { box: string; text: string }> = {
   },
   rejected: {
     box: "border-red-200 bg-red-50",
-    text: "Respins — corectează cererea și retrimite-o.",
+    text: "Respins — corectează cererea și retrimite-o în 48 de ore.",
   },
   approved: { box: "border-green/30 bg-green/10", text: "Aprobat — cererea nu mai poate fi modificată." },
 };
@@ -41,15 +42,19 @@ export function ClaimStatusBanner({
   status,
   note,
   timeUnits,
+  changedAt,
 }: {
   status: ClaimStatus;
   note: string | null;
   timeUnits: number | null;
+  /** When the status last changed: a rejection starts the 48-hour countdown. */
+  changedAt: string | null;
 }) {
   const b = banner[status];
   return (
     <div className={`rounded-md border px-4 py-3 text-sm ${b.box}`}>
       <p className="font-medium">{b.text}</p>
+      {status === "rejected" && <RejectedCountdown rejectedAt={changedAt} />}
       {status === "approved" && timeUnits != null && (
         <p className="mt-1.5">
           <span className="text-gray-600">Unități de timp aprobate: </span>
